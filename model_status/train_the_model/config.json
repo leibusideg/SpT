@@ -1,0 +1,1 @@
+{"input_len": 3566, "patch_size": 64, "stride": 64, "feature_dim": 4, "d_model": 256, "nhead": 2, "num_transformer_layers": 8, "dim_feedforward": 1024, "final_mlp_layers": [128, 1]}

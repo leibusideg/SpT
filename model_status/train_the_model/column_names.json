@@ -1,0 +1,1 @@
+{"features_names": ["xco2_apriori", "solar_zenith", "surface_pressure_apriori", "temperature"], "band_names": ["combined"], "array_names": ["radiances"], "label_names": ["xco2"], "error_scale_names": []}
