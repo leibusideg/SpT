@@ -95,7 +95,7 @@ def predict(data, model, device, batch_size, stad_info, feature_scaler):
         label_mean = float(stad_info[0])
         label_std = float(stad_info[1])
         
-        for batch in DataLoader(data, batch_size=batch_size, shuffle=False):
+        for batch in DataLoader(data, batch_size=batch_size, shuffle=False, pin_memory=device.type == 'cuda'):
             features = batch["features"].to(device)
             radiances = batch["spectra"].to(device)
             labels = batch["labels"] # CPU
@@ -189,7 +189,7 @@ class TrainInClass:
             
             train_dataloader = DataLoader(
                 train_dataset, batch_size=self.batch_size, shuffle=True, 
-                num_workers=0, pin_memory=True) # 开启 pin_memory 加速
+                num_workers=0, pin_memory=self.device.type == 'cuda') # 只在 GPU 时开启 pin_memory
             
             progress_bar = tqdm(train_dataloader, total=len(train_dataloader), 
                                 desc=f'Epoch {epoch+1} Progress', leave=True)
@@ -226,7 +226,7 @@ class TrainInClass:
             with torch.no_grad():
                 valid_dataloader = DataLoader(
                     valid_dataset, batch_size=self.batch_size, shuffle=False, 
-                    num_workers=0, pin_memory=True)
+                    num_workers=0, pin_memory=self.device.type == 'cuda')
                 
                 for data in valid_dataloader:
                     features = data["features"].to(self.device)
